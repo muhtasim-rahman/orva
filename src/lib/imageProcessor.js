@@ -62,8 +62,8 @@ export async function processAndUpload(file, apiKey, slug, index = 0) {
 
 /** Resolve imgbb API key: env var (localhost) or Cloudflare (production) */
 export async function resolveImgbbKey(firebaseUser) {
-  // Localhost / dev: use env var directly
-  if (import.meta.env.VITE_IMGBB_API_KEY) {
+  // Localhost / dev only: never bundle VITE_IMGBB_API_KEY into production builds
+  if (import.meta.env.DEV && import.meta.env.VITE_IMGBB_API_KEY) {
     return import.meta.env.VITE_IMGBB_API_KEY;
   }
   // Production: fetch from Cloudflare Worker with Firebase auth token
