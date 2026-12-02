@@ -199,7 +199,7 @@ export function generateReceiptCanvas(details) {
       ctx.fillStyle = '#333333';
       ctx.font = '400 11px "DM Sans", sans-serif';
       const siteUrl = (typeof import.meta !== 'undefined' ? (import.meta.env?.VITE_SITE_URL || 'orva-bd.web.app') : 'orva-bd.web.app').replace(/https?:\/\//, '');
-      ctx.fillText(siteUrl + '  •  hello.orvabd@gmail.com  •  +88017******17', W / 2, H - 44);
+      ctx.fillText(siteUrl + '  •  hello.orvabd@gmail.com', W / 2, H - 44);
 
       ctx.fillStyle = '#222222';
       ctx.font = '400 9px "DM Sans", sans-serif';
@@ -286,9 +286,9 @@ export function openMessenger(text, messengerUrl = 'http://m.me/61590608312590')
   copyToClipboard(text);
 }
 
-/* ── Open WhatsApp ── */
-export function openWhatsApp(text, phone = '88017******17') {
-  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+/* ── Open WhatsApp (temporarily disabled while number is hidden) ── */
+export function openWhatsApp() {
+  return;
 }
 
 /* ── Copy to clipboard ── */

@@ -14,11 +14,11 @@ import { objToArray } from '@/utils';
 
 const DEFAULTS = {
   facebook:  'https://www.facebook.com/profile.php?id=61590608312590',
-  whatsapp:  '88017******17',
+  whatsapp:  '',
   youtube:   'https://youtube.com/@ORVA-bd',
   messenger: 'http://m.me/61590608312590',
   email:     'hello.orvabd@gmail.com',
-  phone:     '017******17',
+  phone:     '',
   site_title_en: 'ORVA — Premium Clothing',
   site_title_bn: 'ORVA — প্রিমিয়াম পোশাক',
   site_desc_en:  'Premium clothing, curated with intent.',
@@ -212,7 +212,7 @@ export default function SettingsTab() {
           <input className="input" value={social.facebook} onChange={SF('facebook')} />
         </Row>
         <Row label="WhatsApp Number (with country code)">
-          <input className="input" value={social.whatsapp} onChange={SF('whatsapp')} placeholder="88017******17" />
+          <input className="input" value={social.whatsapp} onChange={SF('whatsapp')} placeholder="8801XXXXXXXXX" />
         </Row>
         <Row label="Messenger URL">
           <input className="input" value={social.messenger} onChange={SF('messenger')} />

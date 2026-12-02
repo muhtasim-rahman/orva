@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Facebook, Youtube, MessageCircle, Phone } from 'lucide-react';
+import { Facebook, Youtube, MessageCircle } from 'lucide-react';
 import { useSettings } from '@/hooks/useProducts';
 import CreatorCard from './CreatorCard';
 
@@ -8,8 +8,8 @@ const DEFAULT_SOCIAL = {
   facebook:  'https://www.facebook.com/profile.php?id=61590608312590',
   youtube:   'https://youtube.com/@ORVA-bd',
   messenger: 'http://m.me/61590608312590',
-  whatsapp:  '88017******17',
-  phone:     '017******17',
+  whatsapp:  '',
+  phone:     '',
 };
 
 export default function Footer() {
@@ -17,7 +17,7 @@ export default function Footer() {
   const lang = i18n.language;
   const { settings } = useSettings();
   const social = settings?.social || DEFAULT_SOCIAL;
-  const phone  = settings?.site?.phone || DEFAULT_SOCIAL.phone;
+  // const phone  = settings?.site?.phone || DEFAULT_SOCIAL.phone; // Phone temporarily hidden
 
   return (
     <footer className="footer">
@@ -60,9 +60,7 @@ export default function Footer() {
               <a href={social.messenger} target="_blank" rel="noopener noreferrer" className="footer-social-link">
                 <MessageCircle size={15} strokeWidth={1.5}/><span>Messenger</span>
               </a>
-              <a href={`tel:${phone.replace(/\D/g,'')}`} className="footer-social-link">
-                <Phone size={15} strokeWidth={1.5}/><span>{phone}</span>
-              </a>
+              {/* Phone link temporarily hidden */}
             </div>
           </div>
         </div>

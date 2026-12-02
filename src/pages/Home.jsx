@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { ArrowRight, Facebook, Phone, Youtube } from 'lucide-react';
+import { ArrowRight, Facebook, Youtube } from 'lucide-react';
 import BannerCarousel from '@/components/ui/BannerCarousel';
 import ProductCard from '@/components/ui/ProductCard';
 import { ProductCardSkeleton } from '@/components/ui/Skeleton';
@@ -37,7 +37,7 @@ export default function Home() {
   const ogImage  = `${SITE_URL}/assets/thumbnail.webp`;
 
   const fb_url   = social.facebook  || 'https://www.facebook.com/profile.php?id=61590608312590';
-  const wa_num   = social.whatsapp  || '88017******17';
+  // WhatsApp temporarily disabled while phone number is hidden
   const yt_url   = social.youtube   || 'https://youtube.com/@ORVA-bd';
 
   const gridCount = getCount();
@@ -107,16 +107,7 @@ export default function Home() {
                 <span className="hsc-arrow"><ArrowRight size={14} /></span>
               </motion.a>
 
-              {/* WhatsApp */}
-              <motion.a href={`https://wa.me/${wa_num}`} target="_blank" rel="noopener noreferrer"
-                className="home-social-card" {...fadeUp} transition={{ delay:0.07, duration:0.5 }}>
-                <div className="hsc-icon hsc-wa"><Phone size={20} strokeWidth={1.5} /></div>
-                <div className="hsc-info">
-                  <span className="hsc-label">{t('home.wa_card_label')}</span>
-                  <span className="hsc-desc">{t('home.wa_card_desc')}</span>
-                </div>
-                <span className="hsc-arrow"><ArrowRight size={14} /></span>
-              </motion.a>
+              {/* WhatsApp card temporarily hidden */}
 
               {/* YouTube */}
               <motion.a href={yt_url} target="_blank" rel="noopener noreferrer"
@@ -152,8 +143,8 @@ export default function Home() {
         .home-view-all:hover { color:var(--text-1); border-color:var(--border-3); background:var(--bg-2); }
 
         .home-social-section { padding:0 0 64px; }
-        /* v1.2: 3-col on desktop, 1-col on mobile — no overflow/scrollbar */
-        .home-social-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+        /* 2-col on desktop while WhatsApp is hidden, 1-col on mobile */
+        .home-social-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
         @media(max-width:768px){ .home-social-grid{ grid-template-columns:1fr; gap:8px; } }
 
         .home-social-card { display:flex; align-items:center; gap:12px;

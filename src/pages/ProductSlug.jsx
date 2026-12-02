@@ -5,7 +5,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft, ChevronRight, Maximize2, MessageCircle,
-  Phone, ArrowLeft, Tag, Copy, Check, Info, Loader2, Image as ImageIcon
+  ArrowLeft, Tag, Copy, Check, Info, Loader2, Image as ImageIcon
 } from 'lucide-react';
 import { useProduct, useProducts } from '@/hooks/useProducts';
 import { tField } from '@/i18n';
@@ -13,7 +13,7 @@ import { formatPrice } from '@/utils';
 import {
   generateOrderId, calculatePrice, generateReceiptCanvas,
   uploadReceiptImage, buildCompactMessage, openMessenger,
-  openWhatsApp, copyToClipboard
+  copyToClipboard
 } from '@/lib/orderBuilder';
 import ImageLightbox from '@/components/ui/ImageLightbox';
 import ProductCard from '@/components/ui/ProductCard';
@@ -121,12 +121,7 @@ export default function ProductSlug() {
     openMessenger(msg);
   };
 
-  const handleWhatsApp = async () => {
-    let ctx = receiptUrl ? { details: buildDetails(), imgUrl: receiptUrl } : await processOrder();
-    if (!ctx) return;
-    const msg = buildCompactMessage(ctx.details, ctx.imgUrl);
-    openWhatsApp(msg);
-  };
+  /* WhatsApp ordering temporarily disabled while phone number is hidden */
 
   const handleCopy = async () => {
     let ctx = receiptUrl ? { details: buildDetails(), imgUrl: receiptUrl } : await processOrder();
@@ -322,11 +317,7 @@ export default function ProductSlug() {
                   {isProcessing ? <Loader2 size={15} className="slug-spin" /> : <MessageCircle size={15} strokeWidth={1.5} />}
                   {t('product.order_via_messenger')}
                 </button>
-                <button className="btn btn-outline slug-order-btn" onClick={handleWhatsApp}
-                  disabled={!canOrder || isProcessing}>
-                  <Phone size={15} strokeWidth={1.5} />
-                  {t('product.order_via_whatsapp')}
-                </button>
+                {/* WhatsApp order temporarily disabled while phone number is hidden */}
                 <button className="btn btn-ghost slug-copy-btn" onClick={handleCopy}
                   disabled={!canOrder || isProcessing}>
                   {copied ? <Check size={13} /> : <Copy size={13} />}

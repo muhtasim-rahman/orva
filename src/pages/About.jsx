@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
-import { Facebook, Youtube, MessageCircle, Phone, Mail, Send, Check, AlertCircle, MapPin, GraduationCap } from 'lucide-react';
+import { Facebook, Youtube, MessageCircle, Mail, Send, Check, AlertCircle, MapPin, GraduationCap } from 'lucide-react';
 import { useSettings } from '@/hooks/useProducts';
 import { getDeviceInfo } from '@/utils';
 
@@ -20,7 +20,7 @@ export default function About() {
   const lang         = i18n.language;
   const { settings } = useSettings();
   const social = settings?.social || {};
-  const phone  = settings?.site?.phone || '017******17';
+  // Phone temporarily hidden
 
   const [form, setForm]   = useState({ name:'', email:'', phone:'', category:'', message:'' });
   const [status, setStatus] = useState('idle');
@@ -84,9 +84,7 @@ export default function About() {
                     <Icon size={16} strokeWidth={1.5} /><span>{label}</span>
                   </a>
                 ))}
-                <a href={`tel:${phone.replace(/\D/g,'')}`} className="about-social-card">
-                  <Phone size={16} strokeWidth={1.5} /><span>{phone}</span>
-                </a>
+                {/* Phone link temporarily hidden */}
               </div>
             </motion.div>
           </motion.section>
@@ -157,9 +155,7 @@ export default function About() {
                   <a href="mailto:hello.orvabd@gmail.com" className="contact-info-item">
                     <Mail size={15} strokeWidth={1.5}/><span>hello.orvabd@gmail.com</span>
                   </a>
-                  <a href={`tel:${phone.replace(/\D/g,'')}`} className="contact-info-item">
-                    <Phone size={15} strokeWidth={1.5}/><span>{phone}</span>
-                  </a>
+                  {/* Phone contact temporarily hidden */}
                 </div>
               </div>
 
